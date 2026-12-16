@@ -1,5 +1,15 @@
 ---
 ---
+{% if entry.teaser %}
+<div class="pub-teaser-row">
+  <div class="pub-teaser">
+    {% assign teaser_file = 'teasers/' | append: entry.teaser | append: '.liquid' %}
+    <a class="tz-link" href="{{ entry.paper | default: entry.website | default: entry.html }}" aria-label="{{ entry.title }}">
+      {% include {{ teaser_file }} %}
+    </a>
+  </div>
+  <div id="{{ entry.key }}" class="pub-teaser-text">
+{% else %}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -46,6 +56,7 @@
 
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+{% endif %}
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->

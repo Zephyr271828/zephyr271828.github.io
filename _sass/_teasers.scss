@@ -1,0 +1,302 @@
+// Paper teasers: animated SVG figures for publications with a `teaser` field.
+// Markup: _includes/teasers/*.liquid, timeline: assets/js/teasers.js
+
+// ---------- layout: a large figure beside the paper's text ----------
+
+.publications ol.bibliography li .pub-teaser-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0.4rem 0 1.4rem;
+}
+
+.pub-teaser {
+  flex: 0 0 40%;
+  max-width: 40%;
+}
+
+.pub-teaser-text {
+  flex: 1 1 0;
+  min-width: 0;
+
+  .title {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin-bottom: 0.3rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .publications ol.bibliography li .pub-teaser-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+  .pub-teaser {
+    flex-basis: auto;
+    max-width: 100%;
+  }
+}
+
+a.tz-link,
+a.tz-link:hover {
+  display: block;
+  text-decoration: none;
+}
+
+// ---------- the figure ----------
+
+.tz {
+  // neutrals
+  --tz-bg: #ffffff;
+  --tz-panel: #ffffff;
+  --tz-soft: #f1f1f5;
+  --tz-ink: #2a2a31;
+  --tz-mute: #7c7c88;
+  --tz-line: #c3c3cd;
+  --tz-grid: #e6e6ec;
+  --tz-on-dark: #ffffff;
+  // MRP
+  --pulse: #5b6cff;
+  --m-fill: #f7d9a3;
+  --m-stroke: #d39a35;
+  --m-ink: #7a4b00;
+  --d-fill: #d6ecc9;
+  --d-stroke: #6aa64f;
+  --d-ink: #2c5a1c;
+  --tl-fill: #d7dcff;
+  --tl-stroke: #5a66c9;
+  --mrp-fill: #fbefcf;
+  --mrp-stroke: #c9a142;
+  --frz: #3d8fd1;
+  // pruning vs. scratch
+  --pr: #7b2cbf;
+  --pr-soft: #efe2fa;
+  --sc: #1f57a8;
+  --sc-soft: #e1eaf8;
+  // good SFT
+  --tg: #d9483b;
+  --tg-soft: #fbe5e2;
+  --bh: #2f6fd0;
+  --bh-soft: #e2ecfb;
+  --ok: #23955f;
+  --ok-soft: #dcf2e6;
+
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  color: var(--tz-ink);
+  background: var(--tz-bg);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px;
+  touch-action: pan-y;
+  transition: border-color 0.2s ease;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: inherit;
+    font-weight: 400;
+    user-select: none;
+  }
+}
+
+a.tz-link:hover .tz {
+  border-color: var(--tz-line);
+}
+
+html[data-theme="dark"] .tz {
+  --tz-bg: #1f1f23;
+  --tz-panel: #27272d;
+  --tz-soft: #2f2f36;
+  --tz-ink: #e7e7ec;
+  --tz-mute: #9c9ca8;
+  --tz-line: #55555f;
+  --tz-grid: #34343c;
+  --tz-on-dark: #16161a;
+  --pulse: #8f9bff;
+  --m-fill: #5c4519;
+  --m-stroke: #e0a748;
+  --m-ink: #ffe2ad;
+  --d-fill: #263f20;
+  --d-stroke: #7cbd60;
+  --d-ink: #d3f0c4;
+  --tl-fill: #2f355f;
+  --tl-stroke: #8f9af0;
+  --mrp-fill: #463c20;
+  --mrp-stroke: #d8b25a;
+  --frz: #74b6ee;
+  --pr: #b07ee8;
+  --pr-soft: #3b2b4f;
+  --sc: #6fa0ef;
+  --sc-soft: #22324d;
+  --tg: #f07a6e;
+  --tg-soft: #4a2723;
+  --bh: #73a3f2;
+  --bh-soft: #22324d;
+  --ok: #55c58f;
+  --ok-soft: #1f3d2f;
+}
+
+// progress bar while it plays or is being scrubbed, and a hint once it holds still
+.tz-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: calc(var(--tz-p, 1) * 100%);
+  background: var(--global-theme-color);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.tz.tz-on:not(.tz-done) .tz-bar {
+  opacity: 0.35;
+}
+.tz.tz-scrub .tz-bar {
+  opacity: 0.9;
+}
+
+.tz-hint {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  font-size: 0.68rem;
+  color: var(--tz-mute);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.tz.tz-done:hover .tz-hint {
+  opacity: 0.85;
+}
+.tz.tz-scrub .tz-hint {
+  opacity: 0;
+}
+
+// without JavaScript the markup is the last frame: hide what leaves before it
+.tz:not(.tz-on) {
+  [data-out],
+  .pulse,
+  .glow {
+    display: none;
+  }
+}
+
+// ---------- shared SVG vocabulary ----------
+
+.tz {
+  text {
+    fill: var(--tz-ink);
+    font-size: 11px;
+  }
+  .f8 { font-size: 9.5px; }
+  .f9 { font-size: 10px; }
+  .f10 { font-size: 10.5px; }
+  .f11 { font-size: 11.5px; }
+  .f12 { font-size: 12px; }
+  .f13 { font-size: 13px; }
+  .b { font-weight: 600; }
+  .it { font-style: italic; }
+  .mid { text-anchor: middle; }
+  .end { text-anchor: end; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .mute { fill: var(--tz-mute); }
+  .sub { font-size: 0.72em; }
+  .cap { font-size: 11.5px; text-anchor: middle; }
+  .on-dark { fill: var(--tz-on-dark); }
+
+  .pop,
+  .rise {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .arr {
+    fill: none;
+    stroke: var(--tz-ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .ah { fill: var(--tz-ink); }
+  .axis { stroke: var(--tz-line); stroke-width: 1; fill: none; }
+  .grid { stroke: var(--tz-grid); stroke-width: 0.8; stroke-dasharray: 2 3; fill: none; }
+  .jdot { fill: var(--tz-ink); }
+
+  // ----- MRP -----
+  .tk {
+    rect { stroke-width: 1.2; }
+    text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-anchor: middle;
+    }
+  }
+  .tk.m rect { fill: var(--m-fill); stroke: var(--m-stroke); }
+  .tk.m text { fill: var(--m-ink); font-weight: 700; }
+  .tk.d rect { fill: var(--d-fill); stroke: var(--d-stroke); }
+  .tk.d text { fill: var(--d-ink); }
+  .ring { fill: none; stroke: var(--d-stroke); stroke-width: 2; }
+  .lbar { fill: var(--tz-panel); stroke: var(--tz-line); stroke-width: 1.2; }
+  .tl { fill: var(--tl-fill); stroke: var(--tl-stroke); stroke-width: 1.3; }
+  .mrpbox { fill: var(--mrp-fill); stroke: var(--mrp-stroke); stroke-width: 1.3; }
+  .glow { fill: var(--pulse); fill-opacity: 0.22; opacity: 0; }
+  .pulse circle { fill: var(--pulse); }
+  .pulse .halo { fill-opacity: 0.25; }
+  .hpath { fill: none; stroke: var(--tl-stroke); stroke-width: 1.8; stroke-linecap: round; }
+  .h-ah { fill: var(--tl-stroke); }
+  .h-t { fill: var(--tl-stroke); }
+  .vec { fill: var(--tl-fill); stroke: var(--tl-stroke); stroke-width: 0.8; }
+  .fb { fill: none; stroke: var(--tz-mute); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 2.5 3; }
+  .fb-ah { fill: var(--tz-mute); }
+  .plus { fill: var(--tz-panel); stroke: var(--tz-ink); stroke-width: 1.3; }
+  .plus-x { stroke: var(--tz-ink); stroke-width: 1.5; }
+  .snow { color: var(--frz); }
+
+  // ----- pruning vs. scratch -----
+  .pr-t { fill: var(--pr); }
+  .sc-t { fill: var(--sc); }
+  .chip-pr { fill: var(--pr); }
+  .chip-sc { fill: var(--sc-soft); stroke: var(--sc); stroke-width: 1.2; stroke-dasharray: 2.5 2; }
+  .bar-pr { fill: var(--pr); }
+  .bar-prs { fill: var(--pr-soft); stroke: var(--pr); stroke-width: 1.2; }
+  .bar-sc { fill: var(--sc); }
+  .band { fill: var(--tz-soft); stroke: var(--tz-line); stroke-width: 1; stroke-dasharray: 3 3; }
+  .conn { fill: none; stroke: var(--sc); stroke-opacity: 0.55; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .ln-sc { fill: none; stroke: var(--sc); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .ln-pr { fill: none; stroke: var(--pr); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .gap { fill: var(--sc); fill-opacity: 0.12; }
+  .pt-sc, .b-sc { fill: var(--sc); }
+  .pt-pr, .b-pr { fill: var(--pr); }
+  .scbg { fill: var(--tz-panel); stroke: var(--tz-line); stroke-width: 1; }
+  .scis { fill: none; stroke: var(--tz-ink); stroke-width: 1.3; stroke-linecap: round; }
+  .chk { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .chk.pr { stroke: var(--pr); }
+  .chk.sc { stroke: var(--sc); }
+  .dbl { fill: none; stroke: var(--tz-ink); stroke-width: 1.1; }
+
+  // ----- good SFT (PEAR) -----
+  .t-tg { fill: var(--tg); }
+  .t-bh { fill: var(--bh); }
+  .t-ok { fill: var(--ok); }
+  .n0 { fill: var(--tz-soft); stroke: var(--tz-line); stroke-width: 1.3; }
+  .nd { fill: var(--bh-soft); stroke: var(--bh); stroke-width: 1.5; }
+  .ghost { fill: var(--tg-soft); stroke: var(--tg); stroke-width: 1.3; stroke-dasharray: 3 2.5; }
+  .e-bh { fill: none; stroke: var(--bh); stroke-width: 2.2; stroke-linecap: round; }
+  .e-tg { fill: none; stroke: var(--tg); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3 3; }
+  .ah-bh { fill: var(--bh); }
+  .ah-tg { fill: var(--tg); }
+  .sw-tg { stroke: var(--tg); stroke-width: 2.4; stroke-linecap: round; }
+  .sw-bh { stroke: var(--bh); stroke-width: 2.4; stroke-linecap: round; }
+  .trk { fill: var(--tz-soft); }
+  .g-tg { fill: var(--tg); }
+  .g-bh { fill: var(--bh); }
+  .w-sft { fill: var(--tz-line); }
+  .w-ok { fill: var(--ok); }
+  .chip-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1; }
+  .cv-ok { fill: none; stroke: var(--ok); stroke-width: 1.2; stroke-linecap: round; }
+  .dot-ok { fill: var(--ok); }
+  .r-sft { fill: var(--tz-line); }
+  .r-ok { fill: var(--ok); }
+}

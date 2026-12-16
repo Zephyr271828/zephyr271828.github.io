@@ -329,6 +329,7 @@ filtered_bibtex_keywords:
     selected,
     slides,
     supp,
+    teaser,
     video,
     website,
   ]

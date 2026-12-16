@@ -1,0 +1,179 @@
+<figure class="tz tz-mrp" data-end="10800">
+<svg viewBox="0 0 480 300" role="img" aria-labelledby="mrp-title">
+<title id="mrp-title">Multi-Token Residual Prediction: the frozen backbone runs one forward pass and decodes one masked token; the small trained MRP module reuses its hidden states and the new tokens, predicts the logit residual, and decodes one more token per step without calling the backbone again.</title>
+<defs>
+  <symbol id="mrp-snow" viewBox="-7 -7 14 14"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M0,-6V6M-5.2,-3L5.2,3M-5.2,3L5.2,-3"/><path d="M-1.7,-4.7L0,-3.3L1.7,-4.7M-1.7,4.7L0,3.3L1.7,4.7"/></g></symbol>
+</defs>
+
+<!-- motion guides (not drawn) -->
+<g fill="none" stroke="none">
+  <path id="mrp-p0" d="M84,231V40"/>
+  <path id="mrp-p1" d="M240,231V70"/>
+  <path id="mrp-p2" d="M396,231V70"/>
+  <path id="mrp-g1" d="M84,70H233"/>
+  <path id="mrp-g2" d="M247,70H389"/>
+</g>
+
+<!-- decoded tokens loop back as the next step's input (behind the shared layers) -->
+<path class="fb" data-dash="2.5 3" data-draw="3400,900" d="M145,39H156Q162,39 162,45V252Q162,258 168,258H234Q240,258 240,252V246"/>
+<path class="fb-ah" data-in="4280,150" d="M236,248L240,242L244,248Z"/>
+<path class="fb" data-dash="2.5 3" data-draw="6550,900" d="M301,39H312Q318,39 318,45V252Q318,258 324,258H390Q396,258 396,252V246"/>
+<path class="fb-ah" data-in="7430,150" d="M392,248L396,242L400,248Z"/>
+
+<!-- shared frozen layers -->
+<rect class="lbar" x="14" y="182" width="452" height="18" rx="9"/>
+<rect class="lbar" x="14" y="86" width="452" height="18" rx="9"/>
+<rect class="tl" x="14" y="126" width="140" height="36" rx="8"/>
+<g class="pop" data-in="3350,350"><rect class="mrpbox" x="196" y="126" width="88" height="36" rx="8"/></g>
+<g class="pop" data-in="6500,350"><rect class="mrpbox" x="352" y="126" width="88" height="36" rx="8"/></g>
+
+<!-- where the pulse passes, the layer lights up -->
+<rect class="glow" x="34" y="182" width="100" height="18" rx="9" data-glow="760,400"/>
+<rect class="glow" x="14" y="126" width="140" height="36" rx="8" data-glow="1000,500"/>
+<rect class="glow" x="34" y="86" width="100" height="18" rx="9" data-glow="1350,400"/>
+<rect class="glow" x="190" y="182" width="100" height="18" rx="9" data-glow="4550,400"/>
+<rect class="glow" x="196" y="126" width="88" height="36" rx="8" data-glow="4800,500"/>
+<rect class="glow" x="190" y="86" width="100" height="18" rx="9" data-glow="5150,400"/>
+<rect class="glow" x="346" y="182" width="100" height="18" rx="9" data-glow="7650,400"/>
+<rect class="glow" x="352" y="126" width="88" height="36" rx="8" data-glow="7900,500"/>
+<rect class="glow" x="346" y="86" width="100" height="18" rx="9" data-glow="8250,400"/>
+
+<!-- layer labels -->
+<use href="#mrp-snow" class="snow" x="205" y="185" width="12" height="12"/>
+<text class="f11 mid" x="248" y="195">Embedding</text>
+<use href="#mrp-snow" class="snow" x="210" y="89" width="12" height="12"/>
+<text class="f11 mid" x="248" y="99">LM Head</text>
+<use href="#mrp-snow" class="snow" x="19" y="130" width="11" height="11"/>
+<text class="f11 b mid" x="84" y="142">Target Layers</text>
+<text class="f9 mute mid" x="84" y="155">frozen backbone</text>
+<g data-in="3450,300"><text class="f12 b mid" x="240" y="142">MRP</text><text class="f9 mute mid" x="240" y="155">small · trained</text></g>
+<g data-in="6600,300"><text class="f12 b mid" x="396" y="142">MRP</text><text class="f9 mute mid" x="396" y="155">small · trained</text></g>
+
+<!-- column headers -->
+<text class="f10 mute mid" x="84" y="21" data-in="300">step 1 · backbone</text>
+<text class="f10 mute mid" x="240" y="21" data-in="3350">step 2 · MRP</text>
+<text class="f10 mute mid" x="396" y="21" data-in="6500">step 3 · MRP</text>
+
+<!-- step 1: the backbone forward pass -->
+<path class="arr" pathLength="1" d="M84,221V205" data-draw="763,110"/>
+<path class="ah" d="M80,207L84,201L88,207Z" data-in="880,120"/>
+<path class="arr" pathLength="1" d="M84,181V168" data-draw="1014,90"/>
+<path class="ah" d="M80,170L84,164L88,170Z" data-in="1110,120"/>
+<path class="arr" pathLength="1" d="M84,125V110" data-draw="1366,100"/>
+<path class="ah" d="M80,112L84,106L88,112Z" data-in="1475,120"/>
+<path class="arr" pathLength="1" d="M84,85V54" data-draw="1617,200"/>
+<path class="ah" d="M80,56L84,50L88,56Z" data-in="1830,120"/>
+
+<!-- hidden states h, produced by the backbone -->
+<g data-in="1300,350" class="rise">
+  <rect class="vec" x="96" y="107.5" width="5" height="5"/><rect class="vec" x="102" y="107.5" width="5" height="5"/><rect class="vec" x="108" y="107.5" width="5" height="5"/><rect class="vec" x="114" y="107.5" width="5" height="5"/>
+  <text class="f11 b it h-t" x="123" y="113">h</text>
+</g>
+
+<!-- step 2: MRP reads h and the newly decoded tokens -->
+<circle class="jdot" cx="84" cy="116" r="2.2" data-in="3400,150"/>
+<path class="hpath" pathLength="1" d="M84,116H146C164,116 164,144 182,144H191" data-draw="3400,700"/>
+<path class="h-ah" d="M189,140L196,144L189,148Z" data-in="4080,150"/>
+<path class="arr" pathLength="1" d="M240,221V205" data-draw="4562,110"/>
+<path class="ah" d="M236,207L240,201L244,207Z" data-in="4680,120"/>
+<path class="arr" pathLength="1" d="M240,181V168" data-draw="4811,90"/>
+<path class="ah" d="M236,170L240,164L244,170Z" data-in="4905,120"/>
+<path class="arr" pathLength="1" d="M240,125V110" data-draw="5158,100"/>
+<path class="ah" d="M236,112L240,106L244,112Z" data-in="5265,120"/>
+<path class="ah" d="M236,84L240,78L244,84Z" data-in="5440,120"/>
+<text class="f11 b it" x="247" y="84" data-in="5400">δ</text>
+<!-- the logits ℓ ride along the residual connection -->
+<circle class="jdot" cx="84" cy="70" r="2.2" data-in="5100,150"/>
+<path class="arr" pathLength="1" d="M84,70H229" data-draw="5100,350"/>
+<path class="ah" d="M227,66L233,70L227,74Z" data-in="5440,120"/>
+<text class="f12 b it" x="120" y="65" data-in="5200">ℓ</text>
+<g class="pop" data-in="5450,300"><circle class="plus" cx="240" cy="70" r="7"/><path class="plus-x" d="M236,70H244M240,66V74"/></g>
+<path class="arr" pathLength="1" d="M240,63V55" data-draw="5520,120"/>
+<path class="ah" d="M236,56L240,50L244,56Z" data-in="5630,120"/>
+
+<!-- step 3: again, with h ← h + Δ and ℓ ← ℓ + δ -->
+<circle class="jdot" cx="240" cy="116" r="2.2" data-in="6550,150"/>
+<path class="hpath" pathLength="1" d="M240,116H302C320,116 320,144 338,144H347" data-draw="6550,700"/>
+<path class="h-ah" d="M345,140L352,144L345,148Z" data-in="7230,150"/>
+<g data-in="6700,350" class="rise">
+  <rect class="vec" x="252" y="107.5" width="5" height="5"/><rect class="vec" x="258" y="107.5" width="5" height="5"/><rect class="vec" x="264" y="107.5" width="5" height="5"/><rect class="vec" x="270" y="107.5" width="5" height="5"/>
+  <text class="f11 b it h-t" x="279" y="113">h+Δ</text>
+</g>
+<path class="arr" pathLength="1" d="M396,221V205" data-draw="7662,110"/>
+<path class="ah" d="M392,207L396,201L400,207Z" data-in="7780,120"/>
+<path class="arr" pathLength="1" d="M396,181V168" data-draw="7911,90"/>
+<path class="ah" d="M392,170L396,164L400,170Z" data-in="8005,120"/>
+<path class="arr" pathLength="1" d="M396,125V110" data-draw="8258,100"/>
+<path class="ah" d="M392,112L396,106L400,112Z" data-in="8365,120"/>
+<path class="ah" d="M392,84L396,78L400,84Z" data-in="8540,120"/>
+<text class="f11 b it" x="403" y="84" data-in="8500">δ</text>
+<path class="arr" pathLength="1" d="M247,70H385" data-draw="8200,350"/>
+<path class="ah" d="M383,66L389,70L383,74Z" data-in="8540,120"/>
+<text class="f12 b it" x="272" y="65" data-in="8300">ℓ+δ</text>
+<g class="pop" data-in="8550,300"><circle class="plus" cx="396" cy="70" r="7"/><path class="plus-x" d="M392,70H400M396,66V74"/></g>
+<path class="arr" pathLength="1" d="M396,63V55" data-draw="8620,120"/>
+<path class="ah" d="M392,56L396,50L400,56Z" data-in="8730,120"/>
+
+<!-- tokens: step 1 input -->
+<g class="tk m pop" data-in="300,300"><rect x="25" y="222" width="22" height="18" rx="3.5"/><text x="36" y="234.5">M</text></g>
+<g class="tk d pop" data-in="340,300"><rect x="49" y="222" width="22" height="18" rx="3.5"/><text x="60" y="234.5">cat</text></g>
+<g class="tk m pop" data-in="380,300"><rect x="73" y="222" width="22" height="18" rx="3.5"/><text x="84" y="234.5">M</text></g>
+<g class="tk m pop" data-in="420,300"><rect x="97" y="222" width="22" height="18" rx="3.5"/><text x="108" y="234.5">M</text></g>
+<g class="tk d pop" data-in="460,300"><rect x="121" y="222" width="22" height="18" rx="3.5"/><text x="132" y="234.5">top</text></g>
+<!-- step 1 output: the most confident token is decoded -->
+<g class="tk m pop" data-in="1880,300"><rect x="25" y="30" width="22" height="18" rx="3.5"/><text x="36" y="42.5">M</text></g>
+<g class="tk d pop" data-in="1920,300"><rect x="49" y="30" width="22" height="18" rx="3.5"/><text x="60" y="42.5">cat</text></g>
+<g class="tk m pop" data-in="1960,300" data-out="2450,200"><rect x="73" y="30" width="22" height="18" rx="3.5"/><text x="84" y="42.5">M</text></g>
+<g class="tk d pop" data-in="2470,350"><rect x="73" y="30" width="22" height="18" rx="3.5"/><text x="84" y="42.5">sat</text></g>
+<g class="tk m pop" data-in="2000,300"><rect x="97" y="30" width="22" height="18" rx="3.5"/><text x="108" y="42.5">M</text></g>
+<g class="tk d pop" data-in="2040,300"><rect x="121" y="30" width="22" height="18" rx="3.5"/><text x="132" y="42.5">top</text></g>
+<rect class="ring" x="71.5" y="28.5" width="25" height="21" rx="4.5" data-in="2470,200" data-out="3400,500"/>
+
+<!-- step 2 input = step 1 output -->
+<g class="tk m pop" data-in="4230,300"><rect x="181" y="222" width="22" height="18" rx="3.5"/><text x="192" y="234.5">M</text></g>
+<g class="tk d pop" data-in="4270,300"><rect x="205" y="222" width="22" height="18" rx="3.5"/><text x="216" y="234.5">cat</text></g>
+<g class="tk d pop" data-in="4310,300"><rect x="229" y="222" width="22" height="18" rx="3.5"/><text x="240" y="234.5">sat</text></g>
+<g class="tk m pop" data-in="4350,300"><rect x="253" y="222" width="22" height="18" rx="3.5"/><text x="264" y="234.5">M</text></g>
+<g class="tk d pop" data-in="4390,300"><rect x="277" y="222" width="22" height="18" rx="3.5"/><text x="288" y="234.5">top</text></g>
+<!-- step 2 output -->
+<g class="tk m pop" data-in="5660,300" data-out="6050,200"><rect x="181" y="30" width="22" height="18" rx="3.5"/><text x="192" y="42.5">M</text></g>
+<g class="tk d pop" data-in="6070,350"><rect x="181" y="30" width="22" height="18" rx="3.5"/><text x="192" y="42.5">the</text></g>
+<g class="tk d pop" data-in="5700,300"><rect x="205" y="30" width="22" height="18" rx="3.5"/><text x="216" y="42.5">cat</text></g>
+<g class="tk d pop" data-in="5740,300"><rect x="229" y="30" width="22" height="18" rx="3.5"/><text x="240" y="42.5">sat</text></g>
+<g class="tk m pop" data-in="5780,300"><rect x="253" y="30" width="22" height="18" rx="3.5"/><text x="264" y="42.5">M</text></g>
+<g class="tk d pop" data-in="5820,300"><rect x="277" y="30" width="22" height="18" rx="3.5"/><text x="288" y="42.5">top</text></g>
+<rect class="ring" x="179.5" y="28.5" width="25" height="21" rx="4.5" data-in="6070,200" data-out="7000,500"/>
+
+<!-- step 3 input = step 2 output -->
+<g class="tk d pop" data-in="7380,300"><rect x="337" y="222" width="22" height="18" rx="3.5"/><text x="348" y="234.5">the</text></g>
+<g class="tk d pop" data-in="7420,300"><rect x="361" y="222" width="22" height="18" rx="3.5"/><text x="372" y="234.5">cat</text></g>
+<g class="tk d pop" data-in="7460,300"><rect x="385" y="222" width="22" height="18" rx="3.5"/><text x="396" y="234.5">sat</text></g>
+<g class="tk m pop" data-in="7500,300"><rect x="409" y="222" width="22" height="18" rx="3.5"/><text x="420" y="234.5">M</text></g>
+<g class="tk d pop" data-in="7540,300"><rect x="433" y="222" width="22" height="18" rx="3.5"/><text x="444" y="234.5">top</text></g>
+<!-- step 3 output: the block is fully decoded -->
+<g class="tk d pop" data-in="8760,300"><rect x="337" y="30" width="22" height="18" rx="3.5"/><text x="348" y="42.5">the</text></g>
+<g class="tk d pop" data-in="8800,300"><rect x="361" y="30" width="22" height="18" rx="3.5"/><text x="372" y="42.5">cat</text></g>
+<g class="tk d pop" data-in="8840,300"><rect x="385" y="30" width="22" height="18" rx="3.5"/><text x="396" y="42.5">sat</text></g>
+<g class="tk m pop" data-in="8880,300" data-out="9150,200"><rect x="409" y="30" width="22" height="18" rx="3.5"/><text x="420" y="42.5">M</text></g>
+<g class="tk d pop" data-in="9170,350"><rect x="409" y="30" width="22" height="18" rx="3.5"/><text x="420" y="42.5">on</text></g>
+<g class="tk d pop" data-in="8920,300"><rect x="433" y="30" width="22" height="18" rx="3.5"/><text x="444" y="42.5">top</text></g>
+<rect class="ring" x="407.5" y="28.5" width="25" height="21" rx="4.5" data-in="9170,200" data-out="10300,500"/>
+
+<!-- pulses -->
+<g class="pulse" data-move="#mrp-p0,700,1200"><circle class="halo" r="6.5"/><circle r="3.2"/></g>
+<g class="pulse" data-move="#mrp-p1,4500,1000"><circle class="halo" r="6.5"/><circle r="3.2"/></g>
+<g class="pulse" data-move="#mrp-g1,5100,380"><circle class="halo" r="6.5"/><circle r="3.2"/></g>
+<g class="pulse" data-move="#mrp-p2,7600,1000"><circle class="halo" r="6.5"/><circle r="3.2"/></g>
+<g class="pulse" data-move="#mrp-g2,8200,380"><circle class="halo" r="6.5"/><circle r="3.2"/></g>
+
+<!-- captions -->
+<text class="cap" x="240" y="285" data-in="200" data-out="2350">A frozen block-diffusion LM runs one full forward pass…</text>
+<text class="cap" x="240" y="285" data-in="2450" data-out="3250">…and decodes only its most confident masked token</text>
+<text class="cap" x="240" y="285" data-in="3350" data-out="4950">MRP, a small trained module, reuses the hidden states <tspan class="it b">h</tspan></text>
+<text class="cap" x="240" y="285" data-in="5050" data-out="6400">It predicts only the residual <tspan class="it b">δ</tspan>: <tspan class="it">ℓ</tspan> + <tspan class="it">δ</tspan> ≈ the next step’s logits</text>
+<text class="cap" x="240" y="285" data-in="6500" data-out="9300">Each MRP step decodes one more token, no backbone call needed</text>
+<text class="cap" x="240" y="285" data-in="9400"><tspan class="b">One backbone call, more tokens:</tspan> up to 1.4× faster, lossless</text>
+</svg>
+<i class="tz-bar" aria-hidden="true"></i>
+<span class="tz-hint" aria-hidden="true">↔ move to replay</span>
+</figure>

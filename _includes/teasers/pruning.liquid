@@ -1,0 +1,116 @@
+<figure class="tz tz-pruning" data-end="9000">
+<svg viewBox="0 0 480 300" role="img" aria-labelledby="pr-title">
+<title id="pr-title">Pruning vs. training from scratch: with the same training tokens, a 4B model pruned from a pretrained 8B beats one trained from scratch, but its lead in validation loss shrinks from 0.39 at 10B tokens to 0.04 at 500B; once the 8B's 200B pretraining tokens are counted too, training from scratch becomes competitive.</title>
+<defs>
+  <clipPath id="pr-sweep"><rect x="50" y="120" width="174" height="140" data-tw="width,0,174,3000,2000" data-ease="lin"/></clipPath>
+</defs>
+
+<!-- the budget being compared -->
+<rect class="band" x="58" y="20" width="256" height="78" rx="7" data-in="2600,400" data-tw="x,236,58,6150,1000;width,78,256,6150,1000"/>
+<text class="f10 mute mid" x="275" y="14" data-in="2600" data-out="6000">same training tokens</text>
+<text class="f10 mute mid" x="186" y="14" data-in="6400">same total tokens (250B)</text>
+
+<!-- route 1: pretrain an 8B, prune it, retrain -->
+<g class="pop" data-in="300,350"><rect class="chip-pr" x="12" y="24" width="36" height="28" rx="6"/><text class="f11 b mid on-dark" x="30" y="42">8B</text></g>
+<g data-in="500,200"><path class="arr" d="M50,38H56"/><path class="ah" d="M55,34.5L61,38L55,41.5Z"/></g>
+<rect class="bar-pr" x="62" y="28" width="170" height="20" rx="5" data-tw="width,0,170,600,1100"/>
+<text class="f10 mid on-dark" x="147" y="41.5" data-in="1300">pretrain · 200B tokens</text>
+<rect class="bar-prs" x="240" y="28" width="70" height="20" rx="5" data-tw="width,0,70,1950,550"/>
+<text class="f10 mid pr-t" x="275" y="41.5" data-in="2350">retrain 50B</text>
+<g class="pop" data-in="1750,300">
+  <g transform="translate(236,38)">
+    <circle class="scbg" r="9.5"/>
+    <circle class="scis" cx="-4.6" cy="-3.4" r="2.4"/><circle class="scis" cx="-4.6" cy="3.4" r="2.4"/>
+    <path class="scis" d="M-2.6,-2L6,2.6M-2.6,2L6,-2.6"/>
+  </g>
+</g>
+<text class="f9 mute mid" x="236" y="61" data-in="1850">prune to 4B</text>
+
+<!-- route 2: a 4B from scratch -->
+<g class="pop" data-in="450,350"><rect class="chip-sc" x="12" y="64" width="36" height="28" rx="6"/><text class="f11 b mid sc-t" x="30" y="82">4B</text></g>
+<path class="conn" d="M50,78H238" data-dash="3 3" data-draw="1950,550" data-out="6150,300"/>
+<rect class="bar-sc" x="62" y="68" width="248" height="20" rx="5" data-tw="width,0,70,1950,550;x,240,62,6150,1000;width,70,248,6150,1000"/>
+<text class="f10 mid on-dark" x="275" y="81.5" data-in="2350" data-out="6150,200">scratch 50B</text>
+<text class="f10 mid on-dark" x="186" y="81.5" data-in="6950">train from scratch · 250B tokens</text>
+
+<!-- final validation loss of each route -->
+<g data-in="5000,350">
+  <text class="f10 mute" x="324" y="42">loss</text>
+  <text class="f10 mute" x="324" y="82">loss</text>
+</g>
+<text class="f12 b pr-t" x="348" y="42.5" data-in="5000,350" data-out="6900,250">2.54</text>
+<text class="f12 pr-t" x="348" y="42.5" data-in="7000,350">2.54</text>
+<path class="chk pr" d="M378,37.5L381,40.5L386,34.5" data-in="5150,300" data-out="6900,250"/>
+<text class="f12 sc-t" x="348" y="82.5" data-in="5000,350" data-out="6900,250">2.64</text>
+<text class="f12 b sc-t" x="348" y="82.5" data-in="7000,350">2.49</text>
+<path class="chk sc" d="M378,77.5L381,80.5L386,74.5" data-in="7150,300"/>
+
+<!-- left chart: validation loss vs. training tokens (Minitron-depth) -->
+<g data-in="2800,400">
+  <text class="f10 b" x="52" y="124">Validation loss <tspan class="mute" font-weight="400">· same training tokens</tspan></text>
+  <path class="grid" d="M52,217.5H222M52,189H222M52,160.5H222"/>
+  <path class="axis" d="M52,130V246H222"/>
+  <text class="f9 mute end" x="47" y="249">2.4</text>
+  <text class="f9 mute end" x="47" y="220.5">2.6</text>
+  <text class="f9 mute end" x="47" y="192">2.8</text>
+  <text class="f9 mute end" x="47" y="163.5">3.0</text>
+  <text class="f9 mute mid" x="60" y="258">10</text>
+  <text class="f9 mute mid" x="103.2" y="258">30</text>
+  <text class="f9 mute mid" x="123.4" y="258">50</text>
+  <text class="f9 mute mid" x="186.7" y="258">250</text>
+  <text class="f9 mute mid" x="212" y="258">500B</text>
+  <text class="f9 mute mid" x="137" y="268">training tokens</text>
+  <path class="ln-sc" d="M150,141H164"/><circle class="pt-sc" cx="157" cy="141" r="2.6"/><text class="f9" x="169" y="144">scratch</text>
+  <path class="ln-pr" d="M150,155H164"/><rect class="pt-pr" x="154.6" y="152.6" width="4.8" height="4.8"/><text class="f9" x="169" y="158">pruned</text>
+</g>
+<g clip-path="url(#pr-sweep)">
+  <polygon class="gap" points="60,147.7 103.2,187.6 123.4,211.8 186.7,233.2 214,236 214,241.7 186.7,237.45 123.4,226.05 103.2,218.9 60,203.25"/>
+  <polyline class="ln-sc" points="60,147.7 103.2,187.6 123.4,211.8 186.7,233.2 214,236"/>
+  <polyline class="ln-pr" points="60,203.25 103.2,218.9 123.4,226.05 186.7,237.45 214,241.7"/>
+</g>
+<circle class="pt-sc pop" cx="60" cy="147.7" r="3" data-in="3115,250"/>
+<circle class="pt-sc pop" cx="103.2" cy="187.6" r="3" data-in="3611,250"/>
+<circle class="pt-sc pop" cx="123.4" cy="211.8" r="3" data-in="3843,250"/>
+<circle class="pt-sc pop" cx="186.7" cy="233.2" r="3" data-in="4571,250"/>
+<circle class="pt-sc pop" cx="214" cy="236" r="3" data-in="4885,250"/>
+<rect class="pt-pr pop" x="57.2" y="200.45" width="5.6" height="5.6" data-in="3115,250"/>
+<rect class="pt-pr pop" x="100.4" y="216.1" width="5.6" height="5.6" data-in="3611,250"/>
+<rect class="pt-pr pop" x="120.6" y="223.25" width="5.6" height="5.6" data-in="3843,250"/>
+<rect class="pt-pr pop" x="183.9" y="234.65" width="5.6" height="5.6" data-in="4571,250"/>
+<rect class="pt-pr pop" x="211.2" y="238.9" width="5.6" height="5.6" data-in="4885,250"/>
+<g data-in="3250,350">
+  <path class="dbl" d="M60,155V196"/>
+  <path class="ah" d="M57,157L60,151.5L63,157Z"/><path class="ah" d="M57,194.5L60,200L63,194.5Z"/>
+  <text class="f10 b" x="65" y="198">Δ 0.39</text>
+</g>
+<text class="f10 b end" x="216" y="226" data-in="4950,350">Δ 0.04</text>
+
+<!-- right chart: accuracy gap once the 8B's pretraining is counted -->
+<g data-in="7000,400">
+  <text class="f10 b" x="272" y="124">Avg. accuracy <tspan class="mute" font-weight="400">· scratch − pruned</tspan></text>
+  <path class="axis" d="M298,190H468"/>
+  <text class="f9 b sc-t mid" transform="rotate(-90 284 162)" x="284" y="162">scratch</text>
+  <text class="f9 b pr-t mid" transform="rotate(-90 284 220)" x="284" y="220">pruned</text>
+  <text class="f9 mute mid" x="318" y="256">depth</text><text class="f8 mute mid" x="318" y="267">Minitron</text>
+  <text class="f9 mute mid" x="362" y="256">Sheared</text><text class="f8 mute mid" x="362" y="267">LLaMA</text>
+  <text class="f9 mute mid" x="406" y="256">2:4</text>
+  <text class="f9 mute mid" x="450" y="256">unstr.</text>
+  <text class="f8 mute mid" x="428" y="267">SparseGPT</text>
+</g>
+<rect class="b-sc" x="304" y="145" width="28" height="45" data-tw="y,190,145,7200,600;height,0,45,7200,600"/>
+<rect class="b-pr" x="348" y="190" width="28" height="15" data-tw="height,0,15,7320,600"/>
+<rect class="b-sc" x="392" y="180" width="28" height="10" data-tw="y,190,180,7440,600;height,0,10,7440,600"/>
+<rect class="b-pr" x="436" y="190" width="28" height="30" data-tw="height,0,30,7560,600"/>
+<text class="f10 b sc-t mid" x="318" y="139" data-in="7650">+1.8</text>
+<text class="f10 b pr-t mid" x="362" y="217" data-in="7770">−0.6</text>
+<text class="f10 b sc-t mid" x="406" y="174" data-in="7890">+0.4</text>
+<text class="f10 b pr-t mid" x="450" y="232" data-in="8010">−1.2</text>
+
+<!-- captions -->
+<text class="cap" x="240" y="288" data-in="200" data-out="2450">Two routes to a 4B model: prune a pretrained 8B, or train from scratch</text>
+<text class="cap" x="240" y="288" data-in="2550" data-out="6000"><tspan class="b">Same training tokens:</tspan> pruning wins, but its lead shrinks with more data</text>
+<text class="cap" x="240" y="288" data-in="6100"><tspan class="b">Count the 8B’s 200B pretraining tokens too:</tspan> scratch is competitive</text>
+</svg>
+<i class="tz-bar" aria-hidden="true"></i>
+<span class="tz-hint" aria-hidden="true">↔ move to replay</span>
+</figure>
